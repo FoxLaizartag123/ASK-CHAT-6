@@ -1,0 +1,79 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASK CHAT-6 Ultra</title>
+    <!-- Favicon personalizado: ícone futurista com glow -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%2310a37f%22 filter=%22url(%23glow)%22>🤖</text><defs><filter id=%22glow%22><feGaussianBlur stdDeviation=%223%22 result=%22blur%22/><feMerge><feMergeNode in=%22blur%22/><feMergeNode in=%22SourceGraphic%22/></feMerge></filter></defs></svg>">
+    <!-- Google Fonts: Adicionando fontes mais futuristas -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Link para o arquivo CSS externo -->
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <!-- Canvas para partículas animadas -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Tela de login -->
+    <div id="login-screen">
+        <h2>ASK CHAT-6 Ultra Login</h2>
+        <form id="login-form">
+            <input type="text" id="username" placeholder="Nome de usuário" required>
+            <input type="password" id="password" placeholder="Senha" required>
+            <button type="submit" class="futuristic-btn">Entrar</button>
+        </form>
+    </div>
+
+    <!-- Container principal -->
+    <div id="app">
+        <header>
+            <h1>ASK CHAT-6 Ultra</h1>
+            <button id="update-btn" class="futuristic-btn">Atualizar</button>
+            <svg id="theme-toggle" width="24" height="24" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+        </header>
+
+        <!-- Sidebar -->
+        <aside id="sidebar">
+            <svg id="sidebar-toggle" width="24" height="24" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" /></svg>
+            <div class="sidebar-item"><svg viewBox="0 0 24 24"><path d="M12 4v16m8-8H4" /></svg> Novo chat</div>
+            <div class="sidebar-item"><svg viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg> Procurar chats</div>
+            <div class="sidebar-item"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></svg> Biblioteca</div>
+            <div class="sidebar-item"><svg viewBox="0 0 24 24"><path d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2zM12 16v-4m0 0l-3 3m3-3l3 3" /></svg> Exportar Conversa</div> <!-- Nova funcionalidade -->
+            <div class="sidebar-item"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm0 18a8 8 0 118-8 8 8 0 01-8 8zm-1-13h2v4h-2zm0 6h2v2h-2z" /></svg> Configurações</div> <!-- Nova funcionalidade -->
+            <div class="chat-history"></div>
+        </aside>
+
+        <!-- Main chat area -->
+        <main id="main">
+            <div id="chat-messages">
+                <h2 id="welcome-title">Apresentamos o ASK CHAT-6 Ultra</h2>
+                <p id="welcome-description">O ASK CHAT-6 Ultra agora tem nosso modelo mais inteligente, rápido e útil de sempre, com raciocínio integrado, suporte a voz, tradução e mais — para que receba sempre a melhor resposta.</p>
+            </div>
+            <div id="chat-input-container">
+                <input type="file" id="file-upload" multiple accept=".txt,.pdf,.docx,.jpg,.png">
+                <button id="file-upload-btn"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 16v-4m0 0l-3 3m3-3l3 3M12 3a9 9 0 00-9 9 9 9 0 009 9 9 9 0 009-9 9 9 0 00-9-9z" /></svg></button>
+                <input type="text" id="chat-input" placeholder="+ Pergunte qualquer coisa ou use voz">
+                <button id="send-btn"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 12l14 0M12 5l7 7-7 7" /></svg></button>
+                <div id="voice-icons">
+                    <svg id="voice-btn" class="voice-icon" width="24" height="24" viewBox="0 0 24 24"><path d="M12 2a3 3 0 00-3 3v6a3 3 0 006 0V5a3 3 0 00-3-3zM4 10h1v2a7 7 0 0014 0v-2h1v2a8 8 0 01-16 0v-2z" /></svg>
+                    <svg id="translate-btn" class="voice-icon" width="24" height="24" viewBox="0 0 24 24"><path d="M3 5h2l.001 14H3V5zm16 0h2v14h-2V5zm-8 0H9v14h2V5z" /></svg>
+                </div>
+                <button id="clear-chat">Limpar</button>
+            </div>
+        </main>
+
+        <!-- User profile -->
+        <div id="user-profile">
+            <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='gray'/></svg>" alt="User">
+            <span id="user-name">Usuário</span> <span>Ultra</span>
+        </div>
+
+        <footer>Powered by xAI - ASK CHAT-6 Ultra</footer>
+    </div>
+
+    <!-- Link para o arquivo JavaScript externo -->
+    <script src="main.js"></script>
+</body>
+</html>
